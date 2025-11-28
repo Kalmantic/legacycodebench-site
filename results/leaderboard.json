@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "total_submissions": 2,
+  "leaderboard": [
+    {
+      "submitter": "Claude",
+      "model": "claude-sonnet-4",
+      "category": "verified",
+      "overall_score": 0.7767,
+      "documentation_score": 0.86,
+      "understanding_score": 0.6101,
+      "tasks_completed": 3,
+      "rank": 1
+    },
+    {
+      "submitter": "Gpt",
+      "model": "gpt-4o",
+      "category": "verified",
+      "overall_score": 0.7767,
+      "documentation_score": 0.86,
+      "understanding_score": 0.6101,
+      "tasks_completed": 3,
+      "rank": 2
+    }
+  ]
+}
