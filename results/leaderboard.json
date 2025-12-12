@@ -1,26 +1,153 @@
 {
-  "version": "1.0",
-  "total_submissions": 2,
+  "version": "2.0",
+  "generated_at": "2025-12-12T16:04:30.605877",
+  "scoring_formula": "LCB Score = (0.35 \u00d7 BF) + (0.30 \u00d7 SC) + (0.25 \u00d7 SQ) + (0.10 \u00d7 TR)",
+  "scoring_weights": {
+    "behavioral_fidelity": 0.35,
+    "structural_completeness": 0.3,
+    "semantic_quality": 0.25,
+    "traceability": 0.1
+  },
+  "total_models": 4,
   "leaderboard": [
+    {
+      "submitter": "Aws",
+      "model": "aws-transform",
+      "rank": 1,
+      "avg_lcb_score": 0.708,
+      "avg_sc": 0.6933,
+      "avg_bf": 0.75,
+      "avg_sq": 0.75,
+      "avg_tr": 0.5,
+      "tasks_total": 3,
+      "critical_failures": 1,
+      "critical_failure_types": {
+        "CF-01": 1,
+        "CF-04": 1
+      },
+      "by_tier": {
+        "T1": {
+          "total": 1,
+          "avg_score": 0.524
+        },
+        "T2": {
+          "total": 1,
+          "avg_score": 0.8
+        },
+        "T3": {
+          "total": 1,
+          "avg_score": 0.8
+        },
+        "T4": {
+          "total": 0,
+          "avg_score": 0.0
+        }
+      }
+    },
     {
       "submitter": "Claude",
       "model": "claude-sonnet-4",
-      "category": "verified",
-      "overall_score": 0.7767,
-      "documentation_score": 0.86,
-      "understanding_score": 0.6101,
-      "tasks_completed": 3,
-      "rank": 1
+      "rank": 2,
+      "avg_lcb_score": 0.624,
+      "avg_sc": 0.4434,
+      "avg_bf": 0.4286,
+      "avg_sq": 0.4286,
+      "avg_tr": 0.0,
+      "tasks_total": 7,
+      "critical_failures": 4,
+      "critical_failure_types": {
+        "CF-01": 1,
+        "CF-04": 1,
+        "CF-05": 4
+      },
+      "by_tier": {
+        "T1": {
+          "total": 1,
+          "avg_score": 0.4811541501976284
+        },
+        "T2": {
+          "total": 1,
+          "avg_score": 0.75
+        },
+        "T3": {
+          "total": 1,
+          "avg_score": 0.75
+        },
+        "T4": {
+          "total": 1,
+          "avg_score": 0.0
+        }
+      }
     },
     {
-      "submitter": "Gpt",
+      "submitter": "Docmolt",
+      "model": "docmolt-gpt4o",
+      "rank": 3,
+      "avg_lcb_score": 0.5304,
+      "avg_sc": 0.2326,
+      "avg_bf": 0.75,
+      "avg_sq": 0.75,
+      "avg_tr": 0.106,
+      "tasks_total": 2,
+      "critical_failures": 2,
+      "critical_failure_types": {
+        "CF-01": 2,
+        "CF-02": 2,
+        "CF-05": 2
+      },
+      "by_tier": {
+        "T1": {
+          "total": 0,
+          "avg_score": 0.0
+        },
+        "T2": {
+          "total": 0,
+          "avg_score": 0.0
+        },
+        "T3": {
+          "total": 0,
+          "avg_score": 0.0
+        },
+        "T4": {
+          "total": 0,
+          "avg_score": 0.0
+        }
+      }
+    },
+    {
+      "submitter": "gpt-4o",
       "model": "gpt-4o",
-      "category": "verified",
-      "overall_score": 0.7767,
-      "documentation_score": 0.86,
-      "understanding_score": 0.6101,
-      "tasks_completed": 3,
-      "rank": 2
+      "rank": 4,
+      "avg_lcb_score": 0.1401,
+      "avg_sc": 0.0152,
+      "avg_bf": 0.0147,
+      "avg_sq": 0.0147,
+      "avg_tr": 0.0,
+      "tasks_total": 204,
+      "critical_failures": 4,
+      "critical_failure_types": {
+        "CF-01": 1,
+        "CF-04": 1,
+        "CF-05": 4
+      },
+      "by_tier": {
+        "T1": {
+          "total": 1,
+          "avg_score": 0.4811541501976284
+        },
+        "T2": {
+          "total": 1,
+          "avg_score": 0.75
+        },
+        "T3": {
+          "total": 1,
+          "avg_score": 0.75
+        },
+        "T4": {
+          "total": 1,
+          "avg_score": 0.0
+        }
+      }
     }
   ]
 }

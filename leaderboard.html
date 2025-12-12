@@ -71,7 +71,7 @@
     <div class="container" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;">
       <span>© 2025 LegacyCodeBench · Kalmantic Applied AI Lab</span>
       <span>GitHub · <a href="https://github.com/kalmantic/legacycodebench" target="_blank" rel="noreferrer">kalmantic/legacycodebench</a></span>
-      <span>Contact · <a href="mailto:nikita@kalmantic.com">nikita@kalmantic.com</a></span>
+      <span>Contact · <a href="mailto:team@kalmantic.ai">team@kalmantic.ai</a></span>
     </div>
   </footer>
 
@@ -83,7 +83,7 @@
       const empty = document.getElementById('leaderboard-empty');
       const error = document.getElementById('leaderboard-error');
 
-      const leaderboardUrl = new URL('results/leaderboard.json', window.location.href);
+      const leaderboardUrl = new URL('../results/leaderboard.json', window.location.href);
       leaderboardUrl.searchParams.set('t', Date.now());
 
       fetch(leaderboardUrl)
