@@ -1,89 +1,26 @@
 {
-  "version": "2.3.1",
-  "generated_at": "2025-12-26T16:00:58.917034",
-  "scoring_formula": "LCB Score = (0.30 x SC) + (0.20 x DQ) + (0.50 x BF)",
+  "version": "2.0",
+  "generated_at": "2025-12-26T17:55:12.027280",
+  "scoring_formula": "LCB Score = (0.25 x SC) + (0.35 x BF) + (0.25 x SQ) + (0.15 x TR)",
   "scoring_weights": {
-    "structural_completeness": 0.3,
-    "documentation_quality": 0.2,
-    "behavioral_fidelity": 0.5
+    "behavioral_fidelity": 0.35,
+    "structural_completeness": 0.25,
+    "semantic_quality": 0.25,
+    "traceability": 0.15
   },
   "total_models": 3,
   "leaderboard": [
     {
-      "submitter": "Gemini",
-      "model": "gemini-2.5-flash",
+      "submitter": "Claude",
+      "model": "claude-sonnet-4",
       "rank": 1,
       "is_v231": true,
       "is_v23": true,
-      "avg_lcb_score": 0.7712,
-      "avg_sc": 0.8523,
-      "avg_bf": 0.9067,
-      "tasks_total": 10,
-      "critical_failures": 1,
-      "critical_failure_types": {
-        "CF-02": 1
-      },
-      "by_tier": {
-        "T1": {
-          "total": 7,
-          "avg_score": 0.9115142857142857
-        },
-        "T2": {
-          "total": 1,
-          "avg_score": 0.0
-        },
-        "T3": {
-          "total": 1,
-          "avg_score": 0.8136
-        },
-        "T4": {
-          "total": 1,
-          "avg_score": 0.5175
-        }
-      },
-      "avg_dq": 0.6656
-    },
-    {
-      "submitter": "OpenAI",
-      "model": "gpt-4o",
-      "rank": 2,
-      "is_v231": true,
-      "is_v23": true,
-      "avg_lcb_score": 0.7607,
-      "avg_sc": 0.787,
-      "avg_bf": 0.7991,
-      "tasks_total": 10,
-      "critical_failures": 0,
-      "critical_failure_types": {},
-      "by_tier": {
-        "T1": {
-          "total": 7,
-          "avg_score": 0.8136428571428571
-        },
-        "T2": {
-          "total": 1,
-          "avg_score": 0.55925
-        },
-        "T3": {
-          "total": 1,
-          "avg_score": 0.8369
-        },
-        "T4": {
-          "total": 1,
-          "avg_score": 0.5154
-        }
-      },
-      "avg_dq": 0.7128
-    },
-    {
-      "submitter": "Claude",
-      "model": "claude-sonnet-4",
-      "rank": 3,
-      "is_v231": true,
-      "is_v23": true,
-      "avg_lcb_score": 0.7012,
+      "avg_lcb_score": 0.8637,
       "avg_sc": 0.8597,
       "avg_bf": 0.9067,
+      "avg_sq": 0.7622,
+      "avg_tr": 0.0,
       "tasks_total": 10,
       "critical_failures": 2,
       "critical_failure_types": {
@@ -106,8 +43,75 @@
           "total": 1,
           "avg_score": 0.615
         }
+      }
+    },
+    {
+      "submitter": "Gemini",
+      "model": "gemini-2.5-flash",
+      "rank": 2,
+      "is_v231": true,
+      "is_v23": true,
+      "avg_lcb_score": 0.8422,
+      "avg_sc": 0.8523,
+      "avg_bf": 0.9067,
+      "avg_sq": 0.6656,
+      "avg_tr": 0.0,
+      "tasks_total": 10,
+      "critical_failures": 1,
+      "critical_failure_types": {
+        "CF-02": 1
       },
-      "avg_dq": 0.7622
+      "by_tier": {
+        "T1": {
+          "total": 7,
+          "avg_score": 0.9115142857142857
+        },
+        "T2": {
+          "total": 1,
+          "avg_score": 0.0
+        },
+        "T3": {
+          "total": 1,
+          "avg_score": 0.8136
+        },
+        "T4": {
+          "total": 1,
+          "avg_score": 0.5175
+        }
+      }
+    },
+    {
+      "submitter": "OpenAI",
+      "model": "gpt-4o",
+      "rank": 3,
+      "is_v231": true,
+      "is_v23": true,
+      "avg_lcb_score": 0.7782,
+      "avg_sc": 0.787,
+      "avg_bf": 0.7991,
+      "avg_sq": 0.7128,
+      "avg_tr": 0.0,
+      "tasks_total": 10,
+      "critical_failures": 0,
+      "critical_failure_types": {},
+      "by_tier": {
+        "T1": {
+          "total": 7,
+          "avg_score": 0.8136428571428571
+        },
+        "T2": {
+          "total": 1,
+          "avg_score": 0.55925
+        },
+        "T3": {
+          "total": 1,
+          "avg_score": 0.8369
+        },
+        "T4": {
+          "total": 1,
+          "avg_score": 0.5154
+        }
+      }
     }
   ]
 }

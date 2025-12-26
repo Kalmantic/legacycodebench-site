@@ -89,7 +89,7 @@ function renderRow(entry, rank) {
         <div class="model-name">${formatModelName(entry.model)}</div>
         <div class="model-org">${getOrg(entry.model)}</div>
       </td>
-      <td class="center"><span class="score-primary ${lcbClass}">${lcbScore}</span></td>
+      <td class="center"><span class="score-primary ${lcbClass}">${lcbScore}%</span></td>
       <td class="num">${sc}%</td>
       <td class="num">${dq}%</td>
       <td class="num">${bf}%</td>
