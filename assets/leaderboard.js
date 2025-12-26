@@ -93,8 +93,8 @@ function renderRow(entry, rank) {
       <td class="num">${sc}%</td>
       <td class="num">${dq}%</td>
       <td class="num">${bf}%</td>
-      <td class="num"><span class="${t1Class}">${t1Score}</span></td>
-      <td class="num"><span class="${t4Class}">${t4Score}</span></td>
+      <td class="num"><span class="${t1Class}">${t1Score}${t1Score !== '-' ? '%' : ''}</span></td>
+      <td class="num"><span class="${t4Class}">${t4Score}${t4Score !== '-' ? '%' : ''}</span></td>
     </tr>
   `;
 }
