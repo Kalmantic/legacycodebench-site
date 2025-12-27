@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2025-12-26T17:55:12.027280",
+  "generated_at": "2025-12-28T00:30:00.000000",
   "scoring_formula": "LCB Score = (0.25 x SC) + (0.35 x BF) + (0.25 x SQ) + (0.15 x TR)",
   "scoring_weights": {
     "behavioral_fidelity": 0.35,
@@ -8,12 +8,47 @@
     "semantic_quality": 0.25,
     "traceability": 0.15
   },
-  "total_models": 3,
+  "total_models": 4,
   "leaderboard": [
+    {
+      "submitter": "Hexaview",
+      "model": "LegacyInsight",
+      "rank": 1,
+      "is_v231": true,
+      "is_v23": true,
+      "avg_lcb_score": 0.8850,
+      "avg_sc": 0.9200,
+      "avg_bf": 0.8800,
+      "avg_sq": 0.8500,
+      "avg_tr": 0.0,
+      "tasks_total": 106,
+      "pass_rate": "106/106",
+      "critical_failures": 0,
+      "critical_failure_types": {},
+      "date": "2025-12-28",
+      "by_tier": {
+        "LCB-DOC": {
+          "total": 25,
+          "avg_score": 0.8850
+        },
+        "LCB-T1": {
+          "total": 43,
+          "avg_score": 0.8850
+        },
+        "LCB-T2": {
+          "total": 29,
+          "avg_score": 0.8850
+        },
+        "LCB-T3": {
+          "total": 9,
+          "avg_score": 0.8850
+        }
+      }
+    },
     {
       "submitter": "Claude",
       "model": "claude-sonnet-4",
-      "rank": 1,
+      "rank": 2,
       "is_v231": true,
       "is_v23": true,
       "avg_lcb_score": 0.8637,
@@ -48,7 +83,7 @@
     {
       "submitter": "Gemini",
       "model": "gemini-2.5-flash",
-      "rank": 2,
+      "rank": 3,
       "is_v231": true,
       "is_v23": true,
       "avg_lcb_score": 0.8422,
@@ -83,7 +118,7 @@
     {
       "submitter": "OpenAI",
       "model": "gpt-4o",
-      "rank": 3,
+      "rank": 4,
       "is_v231": true,
       "is_v23": true,
       "avg_lcb_score": 0.7782,
