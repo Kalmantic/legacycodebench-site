@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "1.0",
   "generated_at": "2025-12-28T00:30:00.000000",
   "scoring_formula": "LCB Score = (0.25 x SC) + (0.35 x BF) + (0.25 x SQ) + (0.15 x TR)",
   "scoring_weights": {
@@ -27,21 +27,21 @@
       "critical_failure_types": {},
       "date": "2025-12-28",
       "by_tier": {
-        "LCB-DOC": {
-          "total": 25,
-          "avg_score": 0.8850
+        "T1": {
+          "total": 68,
+          "avg_score": 0.89
         },
-        "LCB-T1": {
-          "total": 43,
-          "avg_score": 0.8850
-        },
-        "LCB-T2": {
+        "T2": {
           "total": 29,
-          "avg_score": 0.8850
+          "avg_score": 0.88
         },
-        "LCB-T3": {
+        "T3": {
           "total": 9,
-          "avg_score": 0.8850
+          "avg_score": 0.87
+        },
+        "T4": {
+          "total": 0,
+          "avg_score": 0.0
         }
       }
     },
