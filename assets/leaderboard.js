@@ -15,7 +15,7 @@ const MODEL_ORGS = {
   'docmolt-gpt4o': 'Hexaview',
   'docmolt-gpt4o-mini': 'Hexaview',
   'docmolt-claude': 'Hexaview',
-  'LegacyInsight': 'HexaviewTech',
+  'Legacy Insights': 'Hexaview',
   'gemini-2.0-flash': 'Google',
   'gemini-2.5-flash': 'Google',
   'gemini-pro': 'Google',
@@ -33,9 +33,7 @@ function formatModelName(model) {
     'gpt-4': 'GPT-4',
     'docmolt-gpt4o': 'DocMolt GPT-4o',
     'docmolt-gpt4o-mini': 'DocMolt Mini',
-    'LegacyInsight': 'LegacyInsight',
     'gemini-2.0-flash': 'Gemini 2.0 Flash',
-    'gemini-2.5-flash': 'Gemini 2.5 Flash',
     'llama-3.1-70b': 'Llama 3.1 70B',
     'aws-transform': 'AWS Transform',
   };
