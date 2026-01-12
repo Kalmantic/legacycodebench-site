@@ -1,21 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>LegacyCodeBench — Benchmark for AI Code Understanding</title>
+  <title>LegacyCodeBench &mdash; Benchmark for AI Code Understanding</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A benchmark for evaluating how well AI systems understand and document legacy COBOL code. 200 tasks, execution-based testing, ground-truth scoring.">
+  <meta name="description"
+    content="A benchmark for evaluating how well AI systems understand and document legacy COBOL code. 200 tasks, execution-based testing, ground-truth scoring.">
 
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/leaderboard.js" defer></script>
 </head>
+
 <body>
   <!-- Header -->
   <header>
     <div class="header-inner">
       <a href="index.html" class="logo">
         LegacyCodeBench
-        <span class="version-badge">v2.0</span>
       </a>
       <nav>
         <a href="#leaderboard" class="active">Leaderboard</a>
@@ -32,7 +34,8 @@
       <h1 class="page-title">Can AI understand legacy code?</h1>
       <p class="page-description">
         LegacyCodeBench evaluates how well AI systems understand and document legacy COBOL.
-        We test whether documentation is accurate enough to regenerate working code—not just whether it looks plausible.
+        We test whether documentation is accurate enough to regenerate working code&mdash;not just whether it looks
+        plausible.
       </p>
     </div>
 
@@ -66,9 +69,9 @@
               <th>#</th>
               <th>Model</th>
               <th class="center">LCB Score<span class="th-sub">0-100</span></th>
-              <th class="num">SC<span class="th-sub">Structural</span></th>
-              <th class="num">DQ<span class="th-sub">Doc Quality</span></th>
-              <th class="num">BF<span class="th-sub">Behavioral</span></th>
+              <th class="num">Structural<br>Completeness</th>
+              <th class="num">Documentation<br>Quality</th>
+              <th class="num">Behavioral<br>Fidelity</th>
               <th class="num">T1<span class="th-sub">Basic</span></th>
               <th class="num">T4<span class="th-sub">Enterprise</span></th>
             </tr>
@@ -84,8 +87,9 @@
       </div>
 
       <div class="callout">
-        <strong>Scoring:</strong> LCB Score = 30% Structural Completeness + 20% Documentation Quality + 50% Behavioral Fidelity.
-        High BF means the documentation accurately describes what the code actually does.
+        <strong>Scoring:</strong> LCB Score = 30% Structural Completeness + 20% Documentation Quality + 50% Behavioral
+        Fidelity.
+        High BF means the AI's documentation accurately describes what the code actually does.
       </div>
     </section>
 
@@ -102,17 +106,21 @@
       <div class="methodology">
         <div class="method-card">
           <h4>Structural Completeness <span class="method-weight">30%</span></h4>
-          <p>Static analysis extracts all variables, control flow paths, and dependencies. We check if the AI documented each one.</p>
+          <p>Static analysis extracts all business rules, data structures, control flow, and external calls. We check if
+            the AI documented each one.</p>
         </div>
 
         <div class="method-card">
           <h4>Documentation Quality <span class="method-weight">20%</span></h4>
-          <p>Algorithmic assessment of structure, readability, and abstraction level. Fully deterministic—no LLM involved.</p>
+          <p>Algorithmic assessment of structure, readability, traceability, and abstraction level. No LLM-as-judge
+            required.</p>
         </div>
 
         <div class="method-card">
           <h4>Behavioral Fidelity <span class="method-weight">50%</span></h4>
-          <p>Claims extracted from documentation are verified via execution. Does the doc accurately describe what the code does?</p>
+          <p>Claim verification via execution (with Behavioral Specification Matching fallback for infrastructure).
+            Documentation must accurately describe what the code actually does,
+            verified through test generation for logic and pattern matching for dependencies.</p>
         </div>
       </div>
 
@@ -130,22 +138,23 @@
       </div>
 
       <div class="formula" style="font-size: 13px; line-height: 1.8;">
-# Install
-pip install -e .
+        # Install
+        pip install -e .
 
-# Set API keys
-export OPENAI_API_KEY="sk-..."
-export ANTHROPIC_API_KEY="sk-ant-..."
+        # Set API keys
+        export OPENAI_API_KEY="sk-..."
+        export ANTHROPIC_API_KEY="sk-ant-..."
 
-# Run
-legacycodebench interactive</div>
+        # Run full benchmark (recommended)
+        legacycodebench run-full-benchmark --enable-execution</div>
 
       <div class="callout" style="margin-top: 24px;">
         For Behavioral Fidelity testing, build the Docker image:
         <br><br>
         <code style="font-size: 12px;">cd docker/cobol-sandbox && docker build -t legacycodebench-cobol:latest .</code>
         <br><br>
-        Without Docker, BF scores will be 0.
+        Without Docker, BF evaluation falls back to heuristic verification (claim quality analysis). For full accuracy,
+        Docker is recommended.
       </div>
 
       <div class="callout" style="margin-top: 16px;">
@@ -159,7 +168,7 @@ legacycodebench interactive</div>
 
   <footer>
     <div class="footer-inner">
-      <span>LegacyCodeBench · Kalmantic AI Labs</span>
+      <span>LegacyCodeBench &middot; Kalmantic AI Labs + Hexaview Tech</span>
       <div class="footer-links">
         <a href="https://github.com/Kalmantic/legacycodebench" target="_blank" rel="noopener">GitHub</a>
         <a href="#">Paper</a>
@@ -168,4 +177,5 @@ legacycodebench interactive</div>
     </div>
   </footer>
 </body>
+
 </html>

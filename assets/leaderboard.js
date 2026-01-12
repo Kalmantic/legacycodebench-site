@@ -15,11 +15,13 @@ const MODEL_ORGS = {
   'docmolt-gpt4o': 'Hexaview',
   'docmolt-gpt4o-mini': 'Hexaview',
   'docmolt-claude': 'Hexaview',
-  'gemini-2.0-flash': 'Google',
-  'gemini-pro': 'Google',
+  'docmolt-enterprise': 'Hexaview',
+  'Legacy Insights': 'Hexaview',
   'llama-3.1-70b': 'Meta',
   'llama-3.1-405b': 'Meta',
   'aws-transform': 'AWS',
+  'aws-transform-mainframe': 'AWS',
+  'ibm-granite-13b': 'IBM',
 };
 
 // Format model name for display
@@ -31,9 +33,11 @@ function formatModelName(model) {
     'gpt-4': 'GPT-4',
     'docmolt-gpt4o': 'DocMolt GPT-4o',
     'docmolt-gpt4o-mini': 'DocMolt Mini',
-    'gemini-2.0-flash': 'Gemini 2.0 Flash',
+    'docmolt-enterprise': 'Legacy Insights',
     'llama-3.1-70b': 'Llama 3.1 70B',
     'aws-transform': 'AWS Transform',
+    'aws-transform-mainframe': 'AWS Transform (Mainframe)',
+    'ibm-granite-13b': 'IBM Granite 13B',
   };
   return nameMap[model] || model;
 }
