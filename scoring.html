@@ -25,16 +25,20 @@
 
   <main class="container">
     <section class="hero" aria-labelledby="scoring-title">
-      <h1 id="scoring-title">Scoring Methodology v1.0</h1>
-      <p>LegacyCodeBench v1.0 uses a ground-truth based evaluation. AI-generated documentation is
-        validated against source code elements extracted via static analysis.</p>
-      <p class="table-hint">All scores are deterministic and reproducible.</p>
+      <h1 id="scoring-title">Scoring Methodology v2.3.1</h1>
+      <p>LegacyCodeBench v2.3.1 uses a deterministic, ground-truth based evaluation. AI-generated documentation is
+        validated
+        against source code elements extracted via static analysis.</p>
+      <p class="table-hint">All scores are deterministic and reproducible. No LLM-as-judge required.</p>
     </section>
 
     <section aria-labelledby="lcb-score">
-      <h2 class="section-title" id="lcb-score">LCB Score Formula</h2>
-      <div class="formula" style="font-size: 16px; padding: 24px;">
-        LCB Score = (0.30 × SC) + (0.20 × DQ) + (0.50 × BF)
+      <p class="page-description">
+        LegacyCodeBench uses a 3-pillar scoring system (v2.3.1) to ensure generated documentation is both legible and
+        executable.
+      </p>
+      <div class="formula">
+        LCB Score = (0.30 &times; SC) + (0.45 &times; DQ) + (0.25 &times; BF)
       </div>
       <p class="table-hint">Scores range from 0-100. Higher is better.</p>
     </section>
@@ -54,29 +58,27 @@
           <p class="table-hint">Ground truth extracted via static analysis (95%+ automated).</p>
         </div>
         <div class="card">
-          <h3>Documentation Quality (DQ) — 20%</h3>
-          <p>Algorithmic assessment of documentation structure and readability.</p>
-          <ul class="list-muted">
-            <li>Required sections present</li>
-            <li>Readability score (Flesch-Kincaid)</li>
-            <li>Abstraction level (WHY vs WHAT)</li>
-            <li>Line citation accuracy</li>
+          <h3>Documentation Quality (DQ) - 45%</h3>
+          <p>Measures the clarity, structure, and abstraction level of the documentation.</p>
+          <ul class="check-list">
+            <li><strong>Readability</strong> - Flesch-Kincaid & structure analysis</li>
+            <li><strong>Traceability</strong> - Accuracy of code references</li>
+            <li><strong>Abstraction</strong> - High-level vs low-level balance</li>
           </ul>
-          <p class="table-hint">Fully deterministic — no LLM involved.</p>
+          <p class="table-hint">Fully deterministic - no LLM involved.</p>
         </div>
+
         <div class="card">
-          <h3>Behavioral Fidelity (BF) — 50%</h3>
-          <p>Claim verification via execution (with Behavioral Specification Matching fallback for infrastructure).
-            Documentation must accurately describe what the code actually does, verified through test generation for
-            logic and pattern matching for dependencies.</p>
-          <ul class="list-muted">
-            <li>Extract claims from documentation</li>
-            <li>Generate boundary value tests</li>
-            <li>Verify claims via execution</li>
-            <li>BSM validation for external calls</li>
+          <h3>Behavioral Fidelity (BF) - 25%</h3>
+          <p>Verifies that the documented logic can be used to regenerate the original code's behavior.</p>
+          <ul class="check-list">
+            <li><strong>Claim Verification</strong> - Testing claims against code</li>
+            <li><strong>Execution Testing</strong> - Running compiled code</li>
+            <li><strong>Pattern Matching</strong> - Validating external calls (BSM)</li>
           </ul>
-          <p class="table-hint">Run with <code>--enable-execution</code> for full BF testing.</p>
-        </div>
+          <p class="table-hint">Requires Docker (heuristic fallback available).</p>
+        </div>--enable-execution</code> for full BF testing.</p>
+      </div>
       </div>
     </section>
 
@@ -146,7 +148,7 @@
           Documentation Quality (DQ): 70%
           Behavioral Fidelity (BF): 85%
 
-          LCB Score = (0.30 × 80) + (0.20 × 70) + (0.50 × 85)
+          LCB Score = (0.30 &times; 80) + (0.45 &times; 70) + (0.25 &times; 85)
           = 24 + 14 + 42.5
           = 80.5
         </div>
@@ -185,10 +187,10 @@
 
   <footer>
     <div class="container" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;">
-      <span>LegacyCodeBench · Kalmantic AI Labs</span>
-      <span>GitHub · <a href="https://github.com/kalmantic/legacycodebench" target="_blank"
+      <span>LegacyCodeBench &middot; Kalmantic AI Labs</span>
+      <span>GitHub &middot; <a href="https://github.com/kalmantic/legacycodebench" target="_blank"
           rel="noreferrer">kalmantic/legacycodebench</a></span>
-      <span>Contact · <a href="mailto:nikita@kalmantic.com">nikita@kalmantic.com</a></span>
+      <span>Contact &middot; <a href="mailto:nikita@kalmantic.com">nikita@kalmantic.com</a></span>
     </div>
   </footer>
 </body>

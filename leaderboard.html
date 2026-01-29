@@ -6,7 +6,7 @@
   <title>LegacyCodeBench | Leaderboard</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="assets/styles.css">
-  <script defer src="leaderboard.js"></script>
+  <script defer src="assets/leaderboard.js"></script>
 </head>
 
 <body>
@@ -45,14 +45,15 @@
         <table aria-describedby="leaderboard-title" id="leaderboard-table" hidden>
           <thead>
             <tr>
-              <th scope="col">Rank</th>
-              <th scope="col">Model</th>
-              <th scope="col">LCB Score</th>
-              <th scope="col">SC (%)</th>
-              <th scope="col">DQ (%)</th>
-              <th scope="col">BF (%)</th>
-              <th scope="col">Pass Rate</th>
-              <th scope="col">Date</th>
+              <th scope="col">#</th>
+              <th scope="col">MODEL</th>
+              <th scope="col">LCB SCORE<br><span style="font-weight:normal;font-size:0.8em">0-100</span></th>
+              <th scope="col">STRUCTURAL<br>COMPLETENESS</th>
+              <th scope="col">DOCUMENTATION<br>QUALITY</th>
+              <th scope="col">BEHAVIORAL<br>FIDELITY</th>
+              <th scope="col">T1<br><span style="font-weight:normal;font-size:0.8em">Basic</span></th>
+              <th scope="col">T4<br><span style="font-weight:normal;font-size:0.8em">Enterprise</span></th>
+              <th scope="col">LANG</th>
             </tr>
           </thead>
           <tbody id="leaderboard-body"></tbody>
@@ -73,70 +74,14 @@
 
   <footer>
     <div class="container" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;">
-      <span>LegacyCodeBench · Kalmantic AI Labs</span>
-      <span>GitHub · <a href="https://github.com/kalmantic/legacycodebench" target="_blank"
+      <span>LegacyCodeBench &middot; Kalmantic AI Labs</span>
+      <span>GitHub &middot; <a href="https://github.com/kalmantic/legacycodebench" target="_blank"
           rel="noreferrer">kalmantic/legacycodebench</a></span>
-      <span>Contact · <a href="mailto:nikita@kalmantic.com">nikita@kalmantic.com</a></span>
+      <span>Contact &middot; <a href="mailto:nikita@kalmantic.com">nikita@kalmantic.com</a></span>
     </div>
   </footer>
 
-  <script>
-    (function initLeaderboard() {
-      const stateEl = document.getElementById('leaderboard-state');
-      const table = document.getElementById('leaderboard-table');
-      const body = document.getElementById('leaderboard-body');
-      const empty = document.getElementById('leaderboard-empty');
-      const error = document.getElementById('leaderboard-error');
-
-      const leaderboardUrl = new URL('../results/leaderboard.json', window.location.href);
-      leaderboardUrl.searchParams.set('t', Date.now());
-
-      fetch(leaderboardUrl)
-        .then(res => {
-          if (!res.ok) throw new Error('Network response was not ok');
-          return res.json();
-        })
-        .then(data => {
-          stateEl.hidden = true;
-          const entries = Array.isArray(data.leaderboard) ? data.leaderboard : [];
-          console.log('Leaderboard entries', entries);
-          if (entries.length === 0) {
-            empty.hidden = false;
-            return;
-          }
-
-          // Clear any previous rows (helps during hot reloads)
-          body.innerHTML = '';
-
-          entries.forEach((entry, idx) => {
-            console.log('render row', idx, entry);
-            const row = document.createElement('tr');
-            const lcb = Number(entry.avg_lcb_score ?? entry.overall_score ?? 0) * 100;
-            const sc = Number(entry.avg_sc ?? entry.documentation_score ?? 0) * 100;
-            const dq = Number(entry.avg_sq ?? entry.understanding_score ?? 0) * 100;
-            const bf = Number(entry.avg_bf ?? 0) * 100;
-            const passRate = entry.pass_rate ?? entry.tasks_completed ?? '—';
-            row.innerHTML = `
-              <td>${entry.rank ?? idx + 1}</td>
-              <td>${entry.model ?? entry.submitter ?? ''}</td>
-              <td>${lcb.toFixed(1)}</td>
-              <td>${sc.toFixed(1)}</td>
-              <td>${dq.toFixed(1)}</td>
-              <td>${bf.toFixed(1)}</td>
-              <td>${passRate}</td>
-              <td>${entry.date ?? ''}</td>
-            `;
-            body.appendChild(row);
-          });
-
-          table.hidden = false;
-        })
-        .catch(() => {
-          stateEl.hidden = true;
-          error.hidden = false;
-        });
-    })();
-  </script>
+  <!-- Script initialization is handled by assets/leaderboard.js, but we need to ensure the DOM is ready -->
 </body>
 
 </html>
