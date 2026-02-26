@@ -52,20 +52,24 @@
             </div>
 
             <div class="table-container">
-                <table>
+                <table style="table-layout: fixed;">
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                    </colgroup>
                     <thead>
                         <tr>
-                            <th>Task</th>
-                            <th>Tier</th>
-                            <th class="num">BF Score</th>
-                            <th>Method</th>
-                            <th>Reason</th>
-                            <th>Details</th>
+                            <th style="text-align: center;">Task</th>
+                            <th style="text-align: center;">Tier</th>
+                            <th style="text-align: center;">BF Score</th>
+                            <th style="text-align: center;">Method</th>
                         </tr>
                     </thead>
                     <tbody id="tasks-body">
                         <tr>
-                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-light);">
+                            <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-light);">
                                 Loading tasks...
                             </td>
                         </tr>

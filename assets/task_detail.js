@@ -49,12 +49,10 @@ function renderTaskRow(task) {
 
     return `
     <tr>
-      <td style="font-family: var(--font-mono); font-weight: 500;">${task.task_id}${langBadge}</td>
-      <td>${task.tier}</td>
-      <td class="num" style="font-weight: 600;">${formatScore(task.bf_score)}</td>
-      <td>${renderMethodBadge(task.verification_mode)}</td>
-      <td style="color: var(--text-secondary); font-size: 13px;">${task.mode_reason || '-'}</td>
-      <td style="color: var(--text-secondary); font-size: 13px;">${task.details || cfBadges || '-'}</td>
+      <td style="text-align: center; font-family: var(--font-mono); font-weight: 500;">${task.task_id}${langBadge}</td>
+      <td style="text-align: center;">${task.tier}</td>
+      <td style="text-align: center; font-weight: 600;">${formatScore(task.bf_score)}</td>
+      <td style="text-align: center;">${renderMethodBadge(task.verification_mode)}</td>
     </tr>
   `;
 }
@@ -168,7 +166,7 @@ async function loadTaskDetails() {
         if (displayTasks.length > 0) {
             tbody.innerHTML = displayTasks.map(renderTaskRow).join('');
         } else {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color: var(--text-light);">
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 2rem; color: var(--text-light);">
                 No detailed task data available for this model${langContext ? ' in ' + langContext : ''}.<br>
                 <span style="font-size: 12px;">Run evaluation with V3 evaluator to generate per-task details.</span>
             </td></tr>`;
@@ -176,7 +174,7 @@ async function loadTaskDetails() {
 
     } catch (err) {
         console.error(err);
-        document.getElementById('tasks-body').innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 2rem; color: red;">Failed to load details: ${err.message}</td></tr>`;
+        document.getElementById('tasks-body').innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 2rem; color: red;">Failed to load details: ${err.message}</td></tr>`;
     }
 }
 
