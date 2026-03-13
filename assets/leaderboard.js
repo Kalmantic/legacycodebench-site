@@ -175,8 +175,8 @@ function renderLeaderboard(data) {
       if (filteredTasks.length === 0) return null; // Model skipped
 
       // Calculate averages for this subset
+      // LCB Score = 0.30*SC + 0.20*DQ + 0.50*BF (from component averages, not avg of task lcb_score)
       const total = filteredTasks.length;
-      const lcbSum = filteredTasks.reduce((sum, t) => sum + (t.lcb_score || 0), 0);
       const scSum = filteredTasks.reduce((sum, t) => sum + (t.sc_score || 0), 0);
       const dqSum = filteredTasks.reduce((sum, t) => sum + (t.dq_score || 0), 0);
       const bfSum = filteredTasks.reduce((sum, t) => sum + (t.bf_score || 0), 0);
@@ -197,12 +197,16 @@ function renderLeaderboard(data) {
         : 0;
 
       // Create virtual entry
+      const avgSc = scSum / total;
+      const avgDq = dqSum / total;
+      const avgBf = bfSum / total;
       entry = {
         ...originalEntry,
-        avg_lcb_score: lcbSum / total,
-        avg_sc: scSum / total,
-        avg_dq: dqSum / total,
-        avg_bf: bfSum / total,
+        avg_lcb_score: 0.30 * avgSc + 0.20 * avgDq + 0.50 * avgBf,
+        avg_sc: avgSc,
+        avg_sq: avgDq,
+        avg_dq: avgDq,
+        avg_bf: avgBf,
         executed: executedCount,
         static: staticCount,
         score_t1: t1Score, // valid for this subset
