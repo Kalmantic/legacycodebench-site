@@ -15,7 +15,8 @@ const MODEL_ORGS = {
   'docmolt-gpt4o': 'Hexaview',
   'docmolt-gpt4o-mini': 'Hexaview',
   'docmolt-claude': 'Hexaview',
-  'Legacy Insights': 'Hexaview',
+  'uniview-cobol': 'Hexaview',
+  'Uniview Platform': 'Hexaview',
   'gemini-2.0-flash': 'Google',
   'gemini-2.5-flash': 'Google',
   'gemini-pro': 'Google',
@@ -40,10 +41,8 @@ function formatModelName(model) {
     'aws-transform': 'AWS Transform',
     'aws-transform-mainframe': 'AWS Transform (Mainframe)',
     'ibm-granite-13b': 'IBM Granite 13B',
-    'legacy-insights': 'Legacy Insights',
-    'Legacy Insights': 'Legacy Insights',
-    'Uniview': 'Uniview',
-    'uniview': 'Uniview',
+    'uniview-cobol': 'Legacy Insights',
+    'Uniview Platform': 'Legacy Insights',
   };
   return nameMap[model] || model;
 }
