@@ -75,3 +75,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 ## Contact
 
 For questions or feedback, contact [nikita@kalmantic.com](mailto:nikita@kalmantic.com).
+
+---
+
+Built by [Kalmantic](https://www.kalmantic.com): Kalmantic is an applied AI lab that studies the work AI can do, builds tools that do it reliably, and publishes open research; teams use our tools or engage us to solve their applied AI problems.
